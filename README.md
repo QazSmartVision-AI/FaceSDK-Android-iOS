@@ -45,6 +45,7 @@
 | `FaceDemo-Flutter/` | [Flutter (Dart) sample apps](https://github.com/QazSmartVision-AI/FaceDemo-Flutter#readme) |
 | `FaceDemo-Ionic-Cordova/` | [Ionic and Cordova (Angular and TypeScript) sample apps](https://github.com/QazSmartVision-AI/FaceDemo-Ionic-Cordova#readme) |
 | `FaceDemo-MAUI/` | [.NET MAUI (C#) sample apps](https://github.com/QazSmartVision-AI/FaceDemo-MAUI#readme) |
+| `FaceDemo-React-Native/` | [React Native (TypeScript) sample apps](https://github.com/QazSmartVision-AI/FaceDemo-React-Native#readme) |
 
 ## SDK editions
 
@@ -141,7 +142,7 @@ building the samples and their licenses.
 
 ## Sample apps
 
-Clone with submodules to download all five demo repositories, including the Flutter, Ionic/Cordova and .NET MAUI samples:
+Clone with submodules to download all six demo repositories.
 
 ```sh
 git clone --recurse-submodules https://github.com/QazSmartVision-AI/FaceSDK-Mobile.git

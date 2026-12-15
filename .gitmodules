@@ -1,3 +1,15 @@
 [submodule "FaceDemo-Android"]
 	path = FaceDemo-Android
 	url = https://github.com/QazSmartVision-AI/FaceDemo-Android.git
+[submodule "FaceDemo-iOS"]
+	path = FaceDemo-iOS
+	url = https://github.com/QazSmartVision-AI/FaceDemo-iOS.git
+[submodule "FaceDemo-Flutter"]
+	path = FaceDemo-Flutter
+	url = https://github.com/QazSmartVision-AI/FaceDemo-Flutter.git
+[submodule "FaceDemo-Ionic-Cordova"]
+	path = FaceDemo-Ionic-Cordova
+	url = https://github.com/QazSmartVision-AI/FaceDemo-Ionic-Cordova.git
+[submodule "FaceDemo-MAUI"]
+	path = FaceDemo-MAUI
+	url = https://github.com/QazSmartVision-AI/FaceDemo-MAUI.git

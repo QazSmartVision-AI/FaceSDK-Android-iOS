@@ -41,7 +41,10 @@
 | `QSVFace.xcframework.zip` | Face SDK for iOS |
 | `QSVFacePro.xcframework.zip` | Face SDK Pro for iOS |
 | `FaceDemo-Android/` | Android sample apps, as a Git submodule of [FaceDemo-Android](https://github.com/QazSmartVision-AI/FaceDemo-Android) |
-| `FaceDemo-iOS/` | iOS sample apps, as a Git submodule of [FaceDemo-iOS](https://github.com/QazSmartVision-AI/FaceDemo-iOS) |
+| `FaceDemo-iOS/` | [iOS (SwiftUI) sample apps](https://github.com/QazSmartVision-AI/FaceDemo-iOS#readme) |
+| `FaceDemo-Flutter/` | [Flutter (Dart) sample apps](https://github.com/QazSmartVision-AI/FaceDemo-Flutter#readme) |
+| `FaceDemo-Ionic-Cordova/` | [Ionic and Cordova (Angular and TypeScript) sample apps](https://github.com/QazSmartVision-AI/FaceDemo-Ionic-Cordova#readme) |
+| `FaceDemo-MAUI/` | [.NET MAUI (C#) sample apps](https://github.com/QazSmartVision-AI/FaceDemo-MAUI#readme) |
 
 ## SDK editions
 
@@ -138,7 +141,7 @@ building the samples and their licenses.
 
 ## Sample apps
 
-Clone with the submodules to get the Android and iOS samples:
+Clone with submodules to download all five demo repositories, including the Flutter, Ionic/Cordova and .NET MAUI samples:
 
 ```sh
 git clone --recurse-submodules https://github.com/QazSmartVision-AI/FaceSDK-Mobile.git
@@ -155,8 +158,7 @@ apps, in a Basic and a Pro version:
   the live camera. The live camera can stop as soon as an enrolled person is recognized and
   show the camera face next to the enrolled photo.
 
-See the [FaceDemo-Android](https://github.com/QazSmartVision-AI/FaceDemo-Android#readme) and
-[FaceDemo-iOS](https://github.com/QazSmartVision-AI/FaceDemo-iOS#readme) READMEs for build steps.
+For build instructions, follow the links in the [repository contents table](#whats-here).
 
 ## Licenses
 

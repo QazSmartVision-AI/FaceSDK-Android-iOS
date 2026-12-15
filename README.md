@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/QazSmartVision-AI/FaceDemo-Android/3873f947be69381008c5ede9001c272928a2fc51/docs/qazsmartvision-logo.png" alt="QazSmartVision.ai" width="360">
+<img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.ai" width="480">
 
 # Face SDK — Mobile
 
@@ -12,7 +12,7 @@
 ![ABI](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a-blue)
 ![On-device](https://img.shields.io/badge/runs-100%25%20on--device-success)
 
-[SDK highlights](#sdk-highlights) · [What's here](#whats-here) · [SDK editions](#sdk-editions) · [Requirements](#requirements) · [Android](#get-started-on-android) · [iOS](#get-started-on-ios) · [Sample apps](#sample-apps) · [Licenses](#licenses)
+[SDK highlights](#sdk-highlights) · [What's here](#whats-here) · [SDK editions](#sdk-editions) · [Requirements](#requirements) · [Android](#get-started-on-android) · [iOS](#get-started-on-ios) · [Other platforms](#get-started-on-other-platforms) · [Sample apps](#sample-apps) · [Licenses](#licenses)
 
 </div>
 
@@ -40,12 +40,6 @@
 | `qsvface-pro-release.aar` | Face SDK Pro for Android |
 | `QSVFace.xcframework.zip` | Face SDK for iOS |
 | `QSVFacePro.xcframework.zip` | Face SDK Pro for iOS |
-| `FaceDemo-Android/` | Android sample apps, as a Git submodule of [FaceDemo-Android](https://github.com/QazSmartVision-AI/FaceDemo-Android) |
-| `FaceDemo-iOS/` | [iOS (SwiftUI) sample apps](https://github.com/QazSmartVision-AI/FaceDemo-iOS#readme) |
-| `FaceDemo-Flutter/` | [Flutter (Dart) sample apps](https://github.com/QazSmartVision-AI/FaceDemo-Flutter#readme) |
-| `FaceDemo-Ionic-Cordova/` | [Ionic and Cordova (Angular and TypeScript) sample apps](https://github.com/QazSmartVision-AI/FaceDemo-Ionic-Cordova#readme) |
-| `FaceDemo-MAUI/` | [.NET MAUI (C#) sample apps](https://github.com/QazSmartVision-AI/FaceDemo-MAUI#readme) |
-| `FaceDemo-React-Native/` | [React Native (TypeScript) sample apps](https://github.com/QazSmartVision-AI/FaceDemo-React-Native#readme) |
 
 ## SDK editions
 
@@ -140,18 +134,38 @@ covers the rest of the API, including face attributes, storing templates and the
 The [FaceDemo-iOS README](https://github.com/QazSmartVision-AI/FaceDemo-iOS#readme) covers
 building the samples and their licenses.
 
+## Get started on other platforms
+
+The Flutter, React Native, Ionic-Cordova and .NET MAUI samples each wrap the same native SDK in
+their own plugin or binding. Each one has its own install steps, in its repository's README:
+
+- [Flutter](https://github.com/QazSmartVision-AI/FaceDemo-Flutter#readme)
+- [React Native](https://github.com/QazSmartVision-AI/FaceDemo-React-Native#readme)
+- [Ionic and Cordova](https://github.com/QazSmartVision-AI/FaceDemo-Ionic-Cordova#readme)
+- [.NET MAUI](https://github.com/QazSmartVision-AI/FaceDemo-MAUI#readme)
+
 ## Sample apps
 
-Clone with submodules to download all six demo repositories.
+| Sample repo | Platform | Where it lives |
+| --- | --- | --- |
+| [FaceDemo-Android](https://github.com/QazSmartVision-AI/FaceDemo-Android) | Android (Kotlin) | Submodule in this repo |
+| [FaceDemo-React-Native](https://github.com/QazSmartVision-AI/FaceDemo-React-Native) | React Native (TypeScript) | Submodule in this repo |
+| [FaceDemo-iOS](https://github.com/QazSmartVision-AI/FaceDemo-iOS) | iOS (SwiftUI) | Separate repository |
+| [FaceDemo-Flutter](https://github.com/QazSmartVision-AI/FaceDemo-Flutter) | Flutter (Dart) | Separate repository |
+| [FaceDemo-Ionic-Cordova](https://github.com/QazSmartVision-AI/FaceDemo-Ionic-Cordova) | Ionic and Cordova (Angular and TypeScript) | Separate repository |
+| [FaceDemo-MAUI](https://github.com/QazSmartVision-AI/FaceDemo-MAUI) | .NET MAUI (C#) | Separate repository |
+
+Clone with submodules to get the Android and React Native samples:
 
 ```sh
 git clone --recurse-submodules https://github.com/QazSmartVision-AI/FaceSDK-Mobile.git
 ```
 
-If you already cloned without them, run `git submodule update --init`.
+If you already cloned without them, run `git submodule update --init`. The iOS, Flutter,
+Ionic-Cordova and .NET MAUI samples are in their own repositories, linked in [What's here](#whats-here).
 
-`FaceDemo-Android/` (Kotlin) and `FaceDemo-iOS/` (SwiftUI) each contain the same two sample
-apps, in a Basic and a Pro version:
+The Android (Kotlin) and iOS (SwiftUI) samples each contain the same two sample apps, in a
+Basic and a Pro version:
 
 - **Quickstart:** walks through the SDK calls for 1:1 verification and 1:N identification.
   Start here to learn the API.
@@ -159,7 +173,7 @@ apps, in a Basic and a Pro version:
   the live camera. The live camera can stop as soon as an enrolled person is recognized and
   show the camera face next to the enrolled photo.
 
-For build instructions, follow the links in the [repository contents table](#whats-here).
+Build steps are in each sample repository's README.
 
 ## Licenses
 
@@ -174,4 +188,3 @@ build them.
 > identifier, the platform, and the edition you need (Face SDK or Face SDK Pro).
 >
 > - Email: [info@qazsmartvision.com](mailto:info@qazsmartvision.com)
-> - WhatsApp: [+1 (840) 213-0884](https://wa.me/18402130884)

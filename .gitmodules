@@ -13,3 +13,6 @@
 [submodule "FaceDemo-MAUI"]
 	path = FaceDemo-MAUI
 	url = https://github.com/QazSmartVision-AI/FaceDemo-MAUI.git
+[submodule "FaceDemo-React-Native"]
+	path = FaceDemo-React-Native
+	url = https://github.com/QazSmartVision-AI/FaceDemo-React-Native.git

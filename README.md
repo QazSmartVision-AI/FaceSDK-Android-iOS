@@ -2,7 +2,7 @@
 
 <img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.ai" width="480">
 
-# Face SDK — Mobile
+# Face SDK — Android & iOS
 
 **Face detection, passive liveness and face recognition for Android and iOS.**<br>
 **Face SDK Pro** adds face attribute analysis. Everything runs on the device, with no network connection.

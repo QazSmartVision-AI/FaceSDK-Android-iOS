@@ -1,0 +1,79 @@
+name: Sync demo submodules
+
+on:
+  workflow_dispatch:
+  # Demo pushes dispatch this workflow. Reconcile once a day if a notification is missed.
+  schedule:
+    - cron: '37 3 * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sync-demo-submodules.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-demo-submodules
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'QazSmartVision-AI/FaceSDK-Android-iOS' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pin the six public demos to their main commits
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_TERMINAL_PROMPT: '0'
+        run: |
+          set -euo pipefail
+          demos=(Android iOS Flutter Ionic-Cordova MAUI React-Native)
+          git init -q
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          # Read only the SDK tree and .gitmodules. Never check out or run demo code.
+          for attempt in 1 2 3; do
+            git fetch -q --no-tags --filter=blob:none --depth=1 origin refs/heads/main
+            base=$(git rev-parse FETCH_HEAD)
+            git read-tree "$base"
+            git show "$base:.gitmodules" > .gitmodules
+            changed=()
+
+            for suffix in "${demos[@]}"; do
+              path="FaceDemo-$suffix"
+              url="https://github.com/QazSmartVision-AI/$path.git"
+              if [[ $(git config -f .gitmodules --get "submodule.$path.path") != "$path" ||
+                    $(git config -f .gitmodules --get "submodule.$path.url") != "$url" ||
+                    $(git ls-tree "$base" -- "$path") != '160000 commit '* ]]; then
+                echo "::error::Unexpected submodule configuration for $path"
+                exit 1
+              fi
+              old=$(git rev-parse "$base:$path")
+              head=$(git ls-remote --exit-code --refs "$url" refs/heads/main | cut -f1)
+              [[ "$head" =~ ^[0-9a-f]{40}$ ]] || exit 1
+              echo "$path: $old -> $head"
+              if [[ "$old" != "$head" ]]; then
+                git update-index --cacheinfo "160000,$head,$path"
+                changed+=("$suffix")
+              fi
+            done
+
+            if (( ${#changed[@]} == 0 )); then
+              echo 'All six demo submodules are current.'
+              exit 0
+            fi
+            tree=$(git write-tree)
+            commit=$(git commit-tree "$tree" -p "$base" -m "Update demo submodules: ${changed[*]}")
+            # A concurrent SDK push must never be overwritten. Re-read all refs on retry.
+            if git -c credential.helper='!gh auth git-credential' push origin "$commit:refs/heads/main"; then
+              echo "Updated ${changed[*]} in $commit"
+              exit 0
+            fi
+            sleep "$((attempt * 2))"
+          done
+          echo '::error::Unable to fast-forward SDK main after three attempts.'
+          exit 1

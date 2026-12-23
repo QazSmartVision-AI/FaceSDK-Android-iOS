@@ -12,7 +12,7 @@
 ![ABI](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a%20%7C%20x86%20%7C%20x86__64-blue)
 ![On-device](https://img.shields.io/badge/runs-100%25%20on--device-success)
 
-[What's here](#whats-here) · [SDK editions](#sdk-editions) · [Requirements](#requirements) · [Android](#get-started-on-android) · [iOS](#get-started-on-ios) · [Sample apps](#sample-apps) · [Licenses](#licenses)
+[SDK editions](#sdk-editions) · [Sample apps](#sample-apps) · [Requirements](#requirements) · [Licenses](#licenses) · [Android](#get-started-on-android) · [iOS](#get-started-on-ios) · [Support](#support) · [Related repositories](#related-repositories)
 
 </div>
 
@@ -29,20 +29,6 @@
   <em>The sample app’s Home, Enroll, Identify, and Quickstart screens.</em>
 </p>
 
-## What's here
-
-| Path | Contents |
-| --- | --- |
-| `qsvface-basic-release.aar` | Face SDK for Android |
-| `qsvface-pro-release.aar` | Face SDK Pro for Android |
-| `QSVFace.xcframework` | Face SDK for iOS |
-| `QSVFacePro.xcframework` | Face SDK Pro for iOS |
-
-## Related repositories
-
-- [Face SDK for Windows and Linux](https://github.com/QazSmartVision-AI/FaceSDK-Windows-Linux): on-device face recognition, liveness detection, deepfake detection and face analysis for desktop.
-- [ALPR SDK for Android and iOS](https://github.com/QazSmartVision-AI/ALPR-SDK-Android-iOS): detects vehicles and plates, reads the plate text, and can add vehicle colour, make and model, body style and plate country. Everything runs on the device.
-
 ## SDK editions
 
 | | Face SDK | Face SDK Pro |
@@ -54,6 +40,33 @@
 | Face attributes: head pose (yaw, pitch, roll), estimated age, gender, mask, glasses, eye state, facial expression | — | ✓ |
 | Android library | `qsvface-basic-release.aar` | `qsvface-pro-release.aar` |
 | iOS framework | `QSVFace.xcframework` | `QSVFacePro.xcframework` |
+
+## Sample apps
+
+The Flutter, React Native, Ionic-Cordova and .NET MAUI samples each wrap the same native SDK in
+their own plugin or binding. Each sample's README has its install or build steps.
+
+| Sample repo | Platform |
+| --- | --- |
+| [FaceDemo-Android](https://github.com/QazSmartVision-AI/FaceDemo-Android) | Android (Kotlin) |
+| [FaceDemo-React-Native](https://github.com/QazSmartVision-AI/FaceDemo-React-Native) | React Native (TypeScript) |
+| [FaceDemo-iOS](https://github.com/QazSmartVision-AI/FaceDemo-iOS) | iOS (SwiftUI) |
+| [FaceDemo-Flutter](https://github.com/QazSmartVision-AI/FaceDemo-Flutter) | Flutter (Dart) |
+| [FaceDemo-Ionic-Cordova](https://github.com/QazSmartVision-AI/FaceDemo-Ionic-Cordova) | Ionic and Cordova (Angular and TypeScript) |
+| [FaceDemo-MAUI](https://github.com/QazSmartVision-AI/FaceDemo-MAUI) | .NET MAUI (C#) |
+
+All six sample repositories are submodules of this repo. Clone with submodules to get all of them:
+
+```sh
+git clone --recurse-submodules https://github.com/QazSmartVision-AI/FaceSDK-Android-iOS.git
+```
+
+If you already cloned without them, run `git submodule update --init`.
+
+Each sample has a Basic and a Pro version of its app:
+
+- **Face Demo:** a product-style app for enrolling faces and identifying people from photos or the live camera.
+- **Quickstart:** a guide to the SDK calls for 1:1 verification and 1:N identification. In the Android and iOS samples it is included in the Face Demo app. The Flutter, React Native, Ionic-Cordova and .NET MAUI samples provide it as a separate app.
 
 ## Requirements
 
@@ -69,6 +82,43 @@
 - Xcode 15 or later
 - An iPhone or iPad with iOS 16 or later, or the iOS Simulator on an Apple silicon Mac. The
   frameworks include a device slice (arm64) and an arm64 simulator slice.
+
+## Licenses
+
+The SDK needs a license to run. Pass it to `QsvFace.create(context, license)` on Android or
+`QsvFace(license:)` on iOS, as a string that starts with `QSVL1.`. Each license covers one SDK
+edition (Face SDK or Face SDK Pro), one platform, and one or more application IDs (Android) or
+bundle identifiers (iOS). The sample apps include development licenses so they run as soon as you
+build them, but those licenses don't unlock your own app.
+
+### Get a license
+
+Licenses are per platform. If you ship on both Android and iOS, get one license for each.
+
+**Free 30-day trial (self-service).** Sign up at [lic.qazsmartvision.com](https://lic.qazsmartvision.com/)
+with your company name and work email. The sign-in code arrives by email. Then:
+
+1. Choose **Face SDK** or **Face SDK Pro**, and **Android** or **iOS**.
+2. Enter your application ID or bundle identifier, for example `com.yourcompany.yourapp`. You can
+   enter several, one per line or separated by commas, or a prefix ending in `.*` to cover every
+   ID under it.
+3. Click **Generate trial license**. The key appears in a dialog. Copy it, and it stays under
+   **License history**. Download the `.txt` file if you prefer.
+
+Android application IDs use only letters, digits and underscores, and each part starts with a
+letter, so a hyphen is rejected. iOS bundle identifiers use letters, digits, hyphens and dots, and
+must not contain underscores. Use the IDs from your project's Android application ID and iOS
+bundle identifier.
+
+**Perpetual license (paid).** For a license with no expiry date, or for longer terms, email
+[info@qazsmartvision.com](mailto:info@qazsmartvision.com) with your company, the platforms you need,
+and your application IDs. Our team issues the license after payment.
+
+### Licenses in the samples
+
+Each sample app ships a development license for its own identifier, valid through December 31,
+2027. Each sample's README explains where its license lives. To use your own license, replace the
+entry for your app in that file, then rebuild.
 
 ## Get started on Android
 
@@ -141,70 +191,11 @@ covers the rest of the API, including face attributes, storing templates and the
 The [FaceDemo-iOS README](https://github.com/QazSmartVision-AI/FaceDemo-iOS#readme) covers
 building the samples and their licenses.
 
-## Sample apps
-
-The Flutter, React Native, Ionic-Cordova and .NET MAUI samples each wrap the same native SDK in
-their own plugin or binding. Each sample's README has its install or build steps.
-
-| Sample repo | Platform |
-| --- | --- |
-| [FaceDemo-Android](https://github.com/QazSmartVision-AI/FaceDemo-Android) | Android (Kotlin) |
-| [FaceDemo-React-Native](https://github.com/QazSmartVision-AI/FaceDemo-React-Native) | React Native (TypeScript) |
-| [FaceDemo-iOS](https://github.com/QazSmartVision-AI/FaceDemo-iOS) | iOS (SwiftUI) |
-| [FaceDemo-Flutter](https://github.com/QazSmartVision-AI/FaceDemo-Flutter) | Flutter (Dart) |
-| [FaceDemo-Ionic-Cordova](https://github.com/QazSmartVision-AI/FaceDemo-Ionic-Cordova) | Ionic and Cordova (Angular and TypeScript) |
-| [FaceDemo-MAUI](https://github.com/QazSmartVision-AI/FaceDemo-MAUI) | .NET MAUI (C#) |
-
-All six sample repositories are submodules of this repo. Clone with submodules to get all of them:
-
-```sh
-git clone --recurse-submodules https://github.com/QazSmartVision-AI/FaceSDK-Android-iOS.git
-```
-
-If you already cloned without them, run `git submodule update --init`.
-
-Each sample has a Basic and a Pro version of its app:
-
-- **Face Demo:** a product-style app for enrolling faces and identifying people from photos or the live camera.
-- **Quickstart:** a guide to the SDK calls for 1:1 verification and 1:N identification. In the Android and iOS samples it is included in the Face Demo app. The Flutter, React Native, Ionic-Cordova and .NET MAUI samples provide it as a separate app.
-
-## Licenses
-
-The SDK needs a license to run. Pass it to `QsvFace.create(context, license)` on Android or
-`QsvFace(license:)` on iOS, as a string that starts with `QSVL1.`. Each license covers one SDK
-edition (Face SDK or Face SDK Pro), one platform, and one or more application IDs (Android) or
-bundle identifiers (iOS). The sample apps include development licenses so they run as soon as you
-build them, but those licenses don't unlock your own app.
-
-### Get a license
-
-Licenses are per platform. If you ship on both Android and iOS, get one license for each.
-
-**Free 30-day trial (self-service).** Sign up at [lic.qazsmartvision.com](https://lic.qazsmartvision.com/)
-with your company name and work email. The sign-in code arrives by email. Then:
-
-1. Choose **Face SDK** or **Face SDK Pro**, and **Android** or **iOS**.
-2. Enter your application ID or bundle identifier, for example `com.yourcompany.yourapp`. You can
-   enter several, one per line or separated by commas, or a prefix ending in `.*` to cover every
-   ID under it.
-3. Click **Generate trial license**. The key appears in a dialog. Copy it, and it stays under
-   **License history**. Download the `.txt` file if you prefer.
-
-Android application IDs use only letters, digits and underscores, and each part starts with a
-letter, so a hyphen is rejected. iOS bundle identifiers use letters, digits, hyphens and dots, and
-must not contain underscores. Use the IDs from your project's Android application ID and iOS
-bundle identifier.
-
-**Perpetual license (paid).** For a license with no expiry date, or for longer terms, email
-[info@qazsmartvision.com](mailto:info@qazsmartvision.com) with your company, the platforms you need,
-and your application IDs. Our team issues the license after payment.
-
-### Licenses in the samples
-
-Each sample app ships a development license for its own identifier, valid through December 31,
-2027. Each sample's README explains where its license lives. To use your own license, replace the
-entry for your app in that file, then rebuild.
-
 ## Support
 
 Questions about the SDK, licenses or the samples: [info@qazsmartvision.com](mailto:info@qazsmartvision.com).
+
+## Related repositories
+
+- [Face SDK for Windows and Linux](https://github.com/QazSmartVision-AI/FaceSDK-Windows-Linux): on-device face recognition, liveness detection, deepfake detection and face analysis for desktop.
+- [ALPR SDK for Android and iOS](https://github.com/QazSmartVision-AI/ALPR-SDK-Android-iOS): detects vehicles and plates, reads the plate text, and can add vehicle colour, make and model, body style and plate country. Everything runs on the device.

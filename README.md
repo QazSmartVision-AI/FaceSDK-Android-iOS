@@ -40,8 +40,8 @@
 
 ## Related repositories
 
-- [ALPR SDK for Android and iOS](https://github.com/QazSmartVision-AI/ALPR-SDK-Android-iOS): detects vehicles and plates, reads the plate text, and can add vehicle colour, make and model, body style and plate country. Everything runs on the device.
 - [Face SDK for Windows and Linux](https://github.com/QazSmartVision-AI/FaceSDK-Windows-Linux): on-device face recognition, liveness detection, deepfake detection and face analysis for desktop.
+- [ALPR SDK for Android and iOS](https://github.com/QazSmartVision-AI/ALPR-SDK-Android-iOS): detects vehicles and plates, reads the plate text, and can add vehicle colour, make and model, body style and plate country. Everything runs on the device.
 
 ## SDK editions
 

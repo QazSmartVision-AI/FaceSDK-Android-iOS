@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.ai" width="480">
+<img src="https://github.com/user-attachments/assets/68c41b0f-2298-420b-b847-31165faaa502" alt="QazSmartVision.AI" width="480">
 
 # Face SDK — Android & iOS
 
@@ -88,6 +88,16 @@
    val samePerson = FaceTemplate.verify(template, enrolledTemplate) >= 0.80f
    ```
 
+   For camera frames, wrap the `YUV_420_888` planes from CameraX in a `YuvFrame` and call
+   `analyzeYuv420`. It detects each face, checks liveness and extracts a template, with no bitmap
+   conversion in your code:
+
+   ```kotlin
+   val frame = YuvFrame(width, height, y, yRowStride, u, uRowStride, uPixelStride, v, vRowStride, vPixelStride)
+   val results = qsv.analyzeYuv420(frame, rotation, mirror)   // rotation in degrees, mirror for the front camera
+   results.firstOrNull()?.let { r -> r.face; r.liveness.score; r.template }
+   ```
+
    The SDK returns scores, and your app chooses the thresholds. The values above are the ones
    the sample apps use.
 
@@ -140,10 +150,10 @@ git clone --recurse-submodules https://github.com/QazSmartVision-AI/FaceSDK-Andr
 
 If you already cloned without them, run `git submodule update --init`.
 
-Each sample contains the same two apps, in a Basic and a Pro version:
+Each sample has a Basic and a Pro version of its app:
 
-- **Quickstart:** walks through the SDK calls for 1:1 verification and 1:N identification. Start here to learn the API.
 - **Face Demo:** a product-style app for enrolling faces and identifying people from photos or the live camera.
+- **Quickstart:** a guide to the SDK calls for 1:1 verification and 1:N identification. In the Android and iOS samples it is included in the Face Demo app. The Flutter, React Native, Ionic-Cordova and .NET MAUI samples provide it as a separate app.
 
 ## Licenses
 
@@ -173,13 +183,15 @@ must not contain underscores. Use the IDs from your project's Android applicatio
 bundle identifier.
 
 **Perpetual license (paid).** For a license with no expiry date, or for longer terms, email
-[info@qazsmartvision.com](mailto:info@qazsmartvision.com) with your company, the platforms and
-edition you need, and your application IDs or bundle identifiers. Our team issues the license after
-payment, and it appears in your License history.
+[info@qazsmartvision.com](mailto:info@qazsmartvision.com) with your company, the platforms you need,
+and your application IDs. Our team issues the license after payment.
 
 ### Licenses in the samples
 
 Each sample app ships a development license for its own identifier, valid through December 31,
 2027. Each sample's README explains where its license lives. To use your own license, replace the
-entry for your app in that file, then rebuild. Your license keys are private to your company, so
-keep your copy out of public source control.
+entry for your app in that file, then rebuild.
+
+## Support
+
+Questions about the SDK, licenses or the samples: [info@qazsmartvision.com](mailto:info@qazsmartvision.com).

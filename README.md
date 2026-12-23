@@ -12,25 +12,9 @@
 ![ABI](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a%20%7C%20x86%20%7C%20x86__64-blue)
 ![On-device](https://img.shields.io/badge/runs-100%25%20on--device-success)
 
-[SDK highlights](#sdk-highlights) · [What's here](#whats-here) · [SDK editions](#sdk-editions) · [Requirements](#requirements) · [Android](#get-started-on-android) · [iOS](#get-started-on-ios) · [Other platforms](#get-started-on-other-platforms) · [Sample apps](#sample-apps) · [Licenses](#licenses)
+[What's here](#whats-here) · [SDK editions](#sdk-editions) · [Requirements](#requirements) · [Android](#get-started-on-android) · [iOS](#get-started-on-ios) · [Sample apps](#sample-apps) · [Licenses](#licenses)
 
 </div>
-
-## SDK highlights
-
-- 🎯 **High accuracy.** Dedicated models for detection, landmarks, liveness and recognition.
-  Passive liveness works from a single image, so users don't have to blink or turn their head,
-  and it catches screen attacks, such as a face shown on an **iPhone screen**.
-- ⚡ **Fast.** Models load once, in a few hundred milliseconds. After that, each call runs in
-  real time on the phone, fast enough for the live camera.
-- 📦 **Small footprint.** All of Face SDK's models together are less than **30 MB**. Face SDK Pro
-  adds the face attribute models.
-- 🔒 **Private and offline.** Images and face templates never leave the device. There's no
-  server to run and no network connection to depend on.
-- 🧩 **Easy to integrate.** One AAR on Android or one XCFramework on iOS, with no other
-  dependencies. A small, thread-safe API that you call from Kotlin, Java or Swift.
-- 📱 **Wide device support.** Android 6.0 (API 23) or later, on 64-bit and 32-bit ARM devices,
-  and iOS 16 or later on iPhone and iPad.
 
 ## What's here
 
@@ -40,6 +24,11 @@
 | `qsvface-pro-release.aar` | Face SDK Pro for Android |
 | `QSVFace.xcframework` | Face SDK for iOS |
 | `QSVFacePro.xcframework` | Face SDK Pro for iOS |
+
+## Related repositories
+
+- [ALPR SDK for Android and iOS](https://github.com/QazSmartVision-AI/ALPR-SDK-Android-iOS): detects vehicles and plates, reads the plate text, and can add vehicle colour, make and model, body style and plate country. Everything runs on the device.
+- [Face SDK for Windows and Linux](https://github.com/QazSmartVision-AI/FaceSDK-Windows-Linux): on-device face recognition, liveness detection, deepfake detection and face analysis for desktop.
 
 ## SDK editions
 
@@ -129,46 +118,32 @@ covers the rest of the API, including face attributes, storing templates and the
 The [FaceDemo-iOS README](https://github.com/QazSmartVision-AI/FaceDemo-iOS#readme) covers
 building the samples and their licenses.
 
-## Get started on other platforms
-
-The Flutter, React Native, Ionic-Cordova and .NET MAUI samples each wrap the same native SDK in
-their own plugin or binding. Each one has its own install steps, in its repository's README:
-
-- [Flutter](https://github.com/QazSmartVision-AI/FaceDemo-Flutter#readme)
-- [React Native](https://github.com/QazSmartVision-AI/FaceDemo-React-Native#readme)
-- [Ionic and Cordova](https://github.com/QazSmartVision-AI/FaceDemo-Ionic-Cordova#readme)
-- [.NET MAUI](https://github.com/QazSmartVision-AI/FaceDemo-MAUI#readme)
-
 ## Sample apps
 
-| Sample repo | Platform | Where it lives |
-| --- | --- | --- |
-| [FaceDemo-Android](https://github.com/QazSmartVision-AI/FaceDemo-Android) | Android (Kotlin) | Submodule in this repo |
-| [FaceDemo-React-Native](https://github.com/QazSmartVision-AI/FaceDemo-React-Native) | React Native (TypeScript) | Submodule in this repo |
-| [FaceDemo-iOS](https://github.com/QazSmartVision-AI/FaceDemo-iOS) | iOS (SwiftUI) | Separate repository |
-| [FaceDemo-Flutter](https://github.com/QazSmartVision-AI/FaceDemo-Flutter) | Flutter (Dart) | Separate repository |
-| [FaceDemo-Ionic-Cordova](https://github.com/QazSmartVision-AI/FaceDemo-Ionic-Cordova) | Ionic and Cordova (Angular and TypeScript) | Separate repository |
-| [FaceDemo-MAUI](https://github.com/QazSmartVision-AI/FaceDemo-MAUI) | .NET MAUI (C#) | Separate repository |
+The Flutter, React Native, Ionic-Cordova and .NET MAUI samples each wrap the same native SDK in
+their own plugin or binding. Each sample's README has its install or build steps.
 
-Clone with submodules to get the Android and React Native samples:
+| Sample repo | Platform |
+| --- | --- |
+| [FaceDemo-Android](https://github.com/QazSmartVision-AI/FaceDemo-Android) | Android (Kotlin) |
+| [FaceDemo-React-Native](https://github.com/QazSmartVision-AI/FaceDemo-React-Native) | React Native (TypeScript) |
+| [FaceDemo-iOS](https://github.com/QazSmartVision-AI/FaceDemo-iOS) | iOS (SwiftUI) |
+| [FaceDemo-Flutter](https://github.com/QazSmartVision-AI/FaceDemo-Flutter) | Flutter (Dart) |
+| [FaceDemo-Ionic-Cordova](https://github.com/QazSmartVision-AI/FaceDemo-Ionic-Cordova) | Ionic and Cordova (Angular and TypeScript) |
+| [FaceDemo-MAUI](https://github.com/QazSmartVision-AI/FaceDemo-MAUI) | .NET MAUI (C#) |
+
+All six sample repositories are submodules of this repo. Clone with submodules to get all of them:
 
 ```sh
-git clone --recurse-submodules https://github.com/QazSmartVision-AI/FaceSDK-Mobile.git
+git clone --recurse-submodules https://github.com/QazSmartVision-AI/FaceSDK-Android-iOS.git
 ```
 
-If you already cloned without them, run `git submodule update --init`. The iOS, Flutter,
-Ionic-Cordova and .NET MAUI samples are in their own repositories, linked in [What's here](#whats-here).
+If you already cloned without them, run `git submodule update --init`.
 
-The Android (Kotlin) and iOS (SwiftUI) samples each contain the same two sample apps, in a
-Basic and a Pro version:
+Each sample contains the same two apps, in a Basic and a Pro version:
 
-- **Quickstart:** walks through the SDK calls for 1:1 verification and 1:N identification.
-  Start here to learn the API.
-- **Face Demo:** a product-style app for enrolling faces and identifying people from photos or
-  the live camera. The live camera can stop as soon as an enrolled person is recognized and
-  show the camera face next to the enrolled photo.
-
-Build steps are in each sample repository's README.
+- **Quickstart:** walks through the SDK calls for 1:1 verification and 1:N identification. Start here to learn the API.
+- **Face Demo:** a product-style app for enrolling faces and identifying people from photos or the live camera.
 
 ## Licenses
 

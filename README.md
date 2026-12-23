@@ -9,7 +9,7 @@
 
 ![Android 6.0+](https://img.shields.io/badge/Android-6.0%2B%20(API%2023)-3DDC84?logo=android&logoColor=white)
 ![iOS 16+](https://img.shields.io/badge/iOS-16%2B-000000?logo=apple&logoColor=white)
-![ABI](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a-blue)
+![ABI](https://img.shields.io/badge/ABI-arm64--v8a%20%7C%20armeabi--v7a%20%7C%20x86%20%7C%20x86__64-blue)
 ![On-device](https://img.shields.io/badge/runs-100%25%20on--device-success)
 
 [SDK highlights](#sdk-highlights) · [What's here](#whats-here) · [SDK editions](#sdk-editions) · [Requirements](#requirements) · [Android](#get-started-on-android) · [iOS](#get-started-on-ios) · [Other platforms](#get-started-on-other-platforms) · [Sample apps](#sample-apps) · [Licenses](#licenses)
@@ -38,8 +38,8 @@
 | --- | --- |
 | `qsvface-basic-release.aar` | Face SDK for Android |
 | `qsvface-pro-release.aar` | Face SDK Pro for Android |
-| `QSVFace.xcframework.zip` | Face SDK for iOS |
-| `QSVFacePro.xcframework.zip` | Face SDK Pro for iOS |
+| `QSVFace.xcframework` | Face SDK for iOS |
+| `QSVFacePro.xcframework` | Face SDK Pro for iOS |
 
 ## SDK editions
 
@@ -58,19 +58,15 @@
 **Android**
 
 - Android Studio with JDK 17 and Android SDK 34
-- An Android 6.0 (API 23) or later device or emulator image with an **ARM** CPU
-  (`arm64-v8a` or `armeabi-v7a`)
-
-> [!NOTE]
-> The SDK has no x86 libraries, so it can't run on standard x86_64 emulator images. Use a
-> real device or an ARM emulator image. If you need x86 or x86_64 libraries,
-> [contact us](#licenses) and we can provide them.
+- An Android 6.0 (API 23) or later device or emulator image. The AARs include `arm64-v8a`,
+  `armeabi-v7a`, `x86` and `x86_64` libraries, so they run on ARM devices and on x86 or x86_64
+  emulator images.
 
 **iOS**
 
 - Xcode 15 or later
-- An iPhone or iPad with iOS 16 or later. The frameworks are built for devices (arm64) only,
-  so they don't run in the iOS Simulator.
+- An iPhone or iPad with iOS 16 or later, or the iOS Simulator on an Apple silicon Mac. The
+  frameworks include a device slice (arm64) and an arm64 simulator slice.
 
 ## Get started on Android
 
@@ -82,7 +78,7 @@
    android {
        defaultConfig {
            minSdk 23
-           ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
+           ndk { abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64', 'x86' }
        }
    }
    dependencies {
@@ -111,9 +107,8 @@ covers the rest of the API, including face attributes, storing templates and the
 
 ## Get started on iOS
 
-1. Unzip `QSVFace.xcframework.zip` (or `QSVFacePro.xcframework.zip`), drag the
-   `.xcframework` into your app target, and choose **Embed & Sign**. It needs no other
-   libraries.
+1. Drag `QSVFace.xcframework` (or `QSVFacePro.xcframework`) from this folder into your app
+   target, and choose **Embed & Sign**. It needs no other libraries.
 
 2. Create one `QsvFace`, reuse it, and call it off the main thread:
 

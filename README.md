@@ -81,7 +81,7 @@ Each sample has a Basic and a Pro version of its app:
 
 - Xcode 15 or later
 - An iPhone or iPad with iOS 16 or later, or the iOS Simulator on an Apple silicon Mac. The
-  frameworks include a device slice (arm64) and an arm64 simulator slice.
+  frameworks include a device slice (arm64) and a simulator slice (arm64 and x86_64).
 
 ## Licenses
 
